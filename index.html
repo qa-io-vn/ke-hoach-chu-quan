@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Từ Y Coffee tới Brewmont</title>
+<meta name="claude:search" content="Trang kế hoạch cho chủ quán: phân tích số liệu bán hàng của các quán, so sánh với cách hai chuỗi lớn đã lớn lên, lộ trình năm giai đoạn và kế hoạch học 12 tuần. Có biểu đồ doanh thu theo tháng và theo giờ, bảng chỉ số mục tiêu và danh sách việc cần làm ngay. Giống một bản kế hoạch kinh doanh kiêm lộ trình phát triển chuỗi cà phê, trà sữa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFFCF6,#1A1310);--card:light-dark(#F6EEDF,#261C17);--ink:light-dark(#2B1D16,#F6EEDF);--soft:light-dark(#6B5444,#C9B8A6);--line:light-dark(#E3D5BE,#3A2C24);--dat:#C8553D;--datInk:light-dark(#A63F2A,#F08A70);--bo:#F2C14E;--reu:light-dark(#5E7A4A,#9DBE84);--hero:light-dark(#C8553D,#7E2F20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Be Vietnam Pro',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2','Be Vietnam Pro',sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:12px}
+h3{font-size:21px;font-weight:800;margin-bottom:6px}
+p{margin:0 0 12px;max-width:70ch}
+a{color:var(--datInk)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.hero{background:var(--hero);color:#FFF8EE}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero p{font-size:17px}
+.hero .lead{font-size:19px;font-weight:500;margin-top:16px}
+.todo{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:8px}
+.todo li{background:rgba(0,0,0,.16);border-radius:12px;padding:10px 14px}
+.todo b{color:var(--bo)}
+.stair{width:100%;height:auto;display:block}
+.toc{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.toc .scroll{display:flex;gap:6px;max-width:1240px;margin:0 auto;padding:8px max(5vw,16px)}
+.toc a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;padding:10px 12px;border-radius:999px}
+.toc a:hover,.toc a:focus-visible{background:var(--card);outline:none}
+.scroll{overflow-x:auto}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:1px;background:var(--line);border-block:1px solid var(--line);margin:22px 0}
+.figs div{background:var(--bg);padding:14px 4px 14px 0}
+.figs b{display:block;font-family:'Baloo 2';font-size:clamp(28px,3.4vw,38px);line-height:1.1}
+.figs span{color:var(--soft);font-size:14px}
+.figs .warn b{color:var(--datInk)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:230px;border-bottom:2px solid var(--ink);position:relative;margin-top:28px}
+.chart .c{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.chart .bar{width:100%;background:var(--dat);border-radius:4px 4px 0 0;opacity:.85}
+.chart .bar.hi{background:var(--bo);opacity:1}
+.chart .lab{position:absolute;bottom:-24px;font-size:13px;color:var(--soft);white-space:nowrap}
+.chart .val{font-size:13px;font-weight:700;margin-bottom:2px;white-space:nowrap}
+.avg{position:absolute;left:0;right:0;border-top:2px dashed var(--ink);opacity:.55}
+.avg span{position:absolute;right:0;top:-24px;font-size:13px;font-weight:600;background:var(--bg);padding:0 4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(18px,3vw,36px);margin-top:44px}
+.rows{display:grid;gap:6px}
+.row{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3.6em;align-items:center;gap:8px;font-size:14px}
+.row i{display:block;height:14px;border-radius:7px;background:var(--dat)}
+.row i.hi{background:var(--bo)}
+.row i.lo{background:var(--line)}
+.row em{font-style:normal;font-weight:700;text-align:right}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:20px}
+.shop{background:var(--card);border-radius:16px;padding:18px}
+.shop .tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--bg);margin-bottom:8px}
+.shop ul{margin:8px 0 0;padding-left:18px}
+.shop li{margin-bottom:4px}
+.flag{border-left:4px solid var(--dat);padding:10px 14px;background:var(--card);border-radius:0 12px 12px 0;margin:10px 0}
+.flag b{color:var(--datInk)}
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.vs article{border-top:3px solid var(--ink);padding-top:14px}
+.tl{display:grid;gap:6px;margin:12px 0}
+.tl .row{grid-template-columns:4.6em minmax(0,1fr) 5.6em}
+.score .row{grid-template-columns:minmax(0,11em) minmax(0,1fr) 2.6em}
+.score p{font-size:14px;color:var(--soft);margin:2px 0 10px}
+.stages{display:grid;gap:14px;margin-top:20px}
+.stage{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line)}
+.stage h3 small{display:block;font-family:'Be Vietnam Pro';font-size:14px;font-weight:600;color:var(--soft);margin-top:6px}
+.stage ul{margin:0;padding-left:18px}
+.gate{background:var(--card);border-radius:12px;padding:12px 14px;font-size:15px}
+.gate b{display:block;color:var(--reu);margin-bottom:4px}
+.now .stage-name{color:var(--datInk)}
+.weeks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:20px}
+.week{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.week .wk{font-weight:700;color:var(--datInk);font-size:14px}
+.week .task{background:var(--bg);border-radius:10px;padding:10px 12px;font-size:15px;margin-top:auto}
+.week .book{font-size:14px;color:var(--soft)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--soft);font-weight:600}
+td b{color:var(--datInk)}
+.checks{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px}
+.checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:14px;cursor:pointer;min-height:44px}
+.checks input{width:22px;height:22px;flex:none;accent-color:var(--dat);margin-top:2px}
+.checks input:checked+span{text-decoration:line-through;opacity:.6}
+footer{color:var(--soft);font-size:14px}
+footer li{margin-bottom:4px}
+.note{font-size:14px;color:var(--soft)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.chart .val{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band hero">
+<div class="wrap">
+<div>
+<h1>Từ Y Coffee tới Brewmont</h1>
+<p class="lead">Bạn đang có bốn thương hiệu, nhưng mới chỉ có một quán đã chứng minh được bằng số liệu. Đó là X Cafe: lãi đều, nhưng doanh thu đã đi ngang hai năm quanh 260 triệu một tháng. Brewmont và Lumen Tea đều làm một mô hình thật chắc trước, rồi mới nhân bản. Việc của bạn bây giờ cũng vậy.</p>
+<ul class="todo">
+<li><b>Tháng này:</b> sửa luồng lấy số liệu POS, đo giá vốn thật, lập lãi lỗ hằng tháng cho từng quán.</li>
+<li><b>6 tháng tới:</b> đưa doanh thu X Cafe và Y Coffee lên 20%, đẩy mang về và giao hàng lên 10%, để quán chạy bốn tuần liền không cần bạn.</li>
+<li><b>Sau đó:</b> chọn một thương hiệu để nhân rộng, viết sổ tay vận hành, đào tạo cửa hàng trưởng, rồi mới mở quán thứ hai ngoài Khu Đô Thị X.</li>
+</ul>
+</div>
+<svg class="stair" viewBox="0 0 640 380" role="img" aria-label="Năm bậc từ một quán tới chuỗi trên 100 quán; bạn đang ở bậc một">
+<g font-family="Be Vietnam Pro, sans-serif" fill="#FFF8EE">
+<path d="M20 340 H140 V290 H260 V230 H380 V160 H500 V80 H620 V340 Z" fill="#FFF8EE" opacity=".1"/>
+<path d="M20 340 H140 V290 H260 V230 H380 V160 H500 V80 H620" fill="none" stroke="#FFF8EE" stroke-width="5" stroke-linejoin="round"/>
+<path d="M20 340 H140" stroke="#F2C14E" stroke-width="9" stroke-linecap="round"/>
+<text x="80" y="370" text-anchor="middle" font-size="15" font-weight="700">1 quán</text>
+<text x="200" y="320" text-anchor="middle" font-size="15" font-weight="700">3 quán</text>
+<text x="320" y="260" text-anchor="middle" font-size="15" font-weight="700">10 quán</text>
+<text x="440" y="190" text-anchor="middle" font-size="15" font-weight="700">50 quán</text>
+<text x="560" y="110" text-anchor="middle" font-size="15" font-weight="700">100+ quán</text>
+<text x="200" y="278" text-anchor="middle" font-size="12.5" opacity=".85">cùng 1 thương hiệu</text>
+<text x="320" y="218" text-anchor="middle" font-size="12.5" opacity=".85">Lumen Tea năm thứ 5</text>
+<text x="440" y="148" text-anchor="middle" font-size="12.5" opacity=".85">Lumen Tea năm thứ 7</text>
+<text x="560" y="58" text-anchor="middle" font-size="12.5" opacity=".85">Lumen Tea năm thứ 9 · Brewmont</text>
+<text x="560" y="74" text-anchor="middle" font-size="12.5" opacity=".85">lúc gọi vốn công khai</text>
+<g transform="translate(80 316)"><ellipse cx="0" cy="20" rx="26" ry="6" fill="#2B1D16" opacity=".25"/><path d="M-20 -26 H20 L14 18 Q13 22 9 22 H-9 Q-13 22 -14 18 Z" fill="#F2C14E" stroke="#2B1D16" stroke-width="3.5" stroke-linejoin="round"/><path d="M20 -16 Q34 -16 32 -2 Q30 8 16 6" fill="none" stroke="#2B1D16" stroke-width="3.5"/><path d="M-6 -34 q-5 -6 0 -12 M6 -34 q-5 -6 0 -12" fill="none" stroke="#FFF8EE" stroke-width="3" stroke-linecap="round"/></g>
+<text x="152" y="246" font-size="14" font-weight="700" fill="#F2C14E">Bạn ở đây</text>
+<path d="M150 252 Q132 262 120 280" fill="none" stroke="#F2C14E" stroke-width="2.5"/>
+</g>
+</svg>
+</div>
+</header>
+
+<nav class="toc" aria-label="Mục lục"><div class="scroll">
+<a href="#phan-tich">Phân tích</a><a href="#cac-quan">Các quán</a><a href="#so-sanh">Hai chuỗi tham khảo</a><a href="#khoang-cach">Khoảng cách</a><a href="#lo-trinh">Lộ trình</a><a href="#hoc-gi">Học gì</a><a href="#chi-so">Chỉ số</a><a href="#tuan-nay">Việc tuần này</a>
+</div></nav>
+
+<section class="band" id="phan-tich"><div class="wrap">
+<h2>X Cafe lãi đều nhưng đã chạm trần của một quán chỉ bán tại chỗ</h2>
+<p>Phần này tính từ toàn bộ hoá đơn POS của X Cafe, từ ngày khai trương 30/07/2024 tới 11/11/2026 (đã trừ hoá đơn huỷ), cùng tỷ lệ lương trên doanh thu tháng 10/2026. So với cùng kỳ năm ngoái, ba tháng 8 đến 10/2026 có thêm 6,6% hoá đơn, nhưng mỗi hoá đơn lại nhỏ đi, nên doanh thu chỉ tăng 3,3%.</p>
+<div class="figs">
+<div><b>264 tr</b><span>doanh thu tháng 10/2026</span></div>
+<div><b>8,89 tr</b><span>doanh thu mỗi ngày, tháng 8–10/2026 (năm trước 8,61 tr)</span></div>
+<div><b>105</b><span>hoá đơn mỗi ngày (năm trước 98)</span></div>
+<div class="warn"><b>80.700 ₫</b><span>giá trị mỗi hoá đơn tháng 10, thấp nhất từ khi mở</span></div>
+<div><b>11,1%</b><span>lương trên doanh thu tháng 10/2026</span></div>
+<div class="warn"><b>0,4%</b><span>doanh thu từ mang về, gần như không có giao hàng</span></div>
+</div>
+<h3>Doanh thu theo tháng, đơn vị triệu đồng</h3>
+<div class="chart" id="months" aria-label="Biểu đồ doanh thu theo tháng"></div>
+<p class="note" style="margin-top:34px">Tháng 2/2026 có Tết nên vọt lên 370 triệu. Ngày bán cao nhất là 19/02/2026: 243 hoá đơn, 31,7 triệu.</p>
+
+<div class="grid2">
+<div>
+<h3>Hai giờ tối gánh hơn một phần ba doanh thu</h3>
+<p>Riêng 20h–22h đã chiếm 35,2% doanh thu tháng 8–10/2026. Khung 17h–19h chỉ có 4,9%, là giờ chết. Thứ Bảy và Chủ Nhật chiếm 40,2% doanh thu cả tuần.</p>
+<div class="rows" id="hours"></div>
+</div>
+<div>
+<h3>Bản sắc rõ, nhưng thực đơn đang quá dài</h3>
+<p>Trà ô long sữa và ô long trái cây mang về 68,9% doanh thu: đó là bản sắc của quán. Năm món bán chạy nhất chiếm 33,8%. Có 64 món phát sinh doanh thu, trong đó 23 món mỗi món chưa tới 0,5%. Mỗi hoá đơn trung bình 1,84 món, và 35% số ly có thêm topping.</p>
+<div class="rows" id="cats"></div>
+</div>
+</div>
+
+<div class="grid2">
+<div class="flag"><b>Giá vốn chưa phải số đo thật.</b> POS ghi giá vốn là 32,8% doanh thu, nhưng con số này là tỷ lệ cố định khai báo theo giá bán (30%, 33%, 35%…), không phải lượng nguyên liệu thật sự đã dùng. Lãi ròng 27,5% trong báo cáo chuỗi trước đây dựa trên con số này, nên lãi thật có thể khác.</div>
+<div class="flag"><b>Số liệu đã ngừng cập nhật từ 13/11/2026.</b> Lệnh lấy dữ liệu POS chạy mỗi sáng đều báo LOGIN FAILED suốt năm tuần nay, nên mọi báo cáo của bạn đang dừng ở ngày 11/11.</div>
+</div>
+</div></section>
+
+<section class="band" id="cac-quan" style="background:var(--card)"><div class="wrap">
+<h2>Bốn thương hiệu, bốn kiểu quán, một người chủ</h2>
+<p>Brewmont và Lumen Tea lớn lên bằng cách lặp lại một thương hiệu. Bạn đang chia sức cho bốn mô hình khác nhau. Mỗi quán có giá trị riêng, nhưng chỉ nên chọn một để nhân rộng.</p>
+<div class="shops">
+<article class="shop" style="background:var(--bg)"><span class="tag">Có số liệu · đang lãi</span><h3>X Cafe Khu Đô Thị X</h3><p>Trà ô long đậm vị ở khu A, giá 40–60 nghìn, mở 07:00–22:30, mở bán từ 30/07/2024.</p><ul><li>Sản phẩm rõ ràng, giá vốn ổn định</li><li>Nhân viên làm theo giờ, quỹ lương khoảng 11% doanh thu</li><li>Thiếu mang về, giao hàng và khách thành viên</li></ul></article>
+<article class="shop" style="background:var(--bg)"><span class="tag">Thương hiệu mạnh nhất</span><h3>Y Coffee</h3><p>Cà phê pha chậm, ghế êm ở phố X, giá 50–70 nghìn, mở 07:00–23:00.</p><ul><li>Có bộ nhận diện riêng với ba linh vật, đã có bảng menu, bộ in ấn và tranh treo tường</li><li>Chưa có doanh thu trong dữ liệu mình đọc, nên chưa tính được lãi</li></ul></article>
+<article class="shop" style="background:var(--bg)"><span class="tag">Chỉ bán buổi sáng</span><h3>Quán bánh mì Z</h3><p>phố X, bánh mì 20–45 nghìn, đồ uống 15 nghìn, bán 07:00–12:00.</p><ul><li>Món dễ chuẩn hoá, bán mang đi được</li><li>Mặt bằng bỏ trống nửa ngày</li><li>Chưa rõ số nhà, giờ bán chiều, có bán qua app giao hàng hay chưa</li></ul></article>
+<article class="shop" style="background:var(--bg)"><span class="tag">Chưa mở</span><h3>Quán ốc W</h3><p>Quán ốc buổi tối, 16:00–23:00, giá theo ngày.</p><ul><li>Hải sản tươi khó chuẩn hoá, khó làm chuỗi</li><li>Còn thiếu địa chỉ, số điện thoại, giá món</li></ul></article>
+</div>
+</div></section>
+
+<section class="band" id="so-sanh"><div class="wrap">
+<h2>Cả hai đều xây chắc một mô hình nhiều năm rồi mới chạy nhanh</h2>
+<div class="vs">
+<article>
+<h3>Brewmont · chuỗi cà phê quốc tế</h3>
+<div class="tl" id="sbux"></div>
+<p>Brewmont làm một tiệm rang nhỏ suốt khoảng 16 năm. Khi đội điều hành mới tiếp quản, họ mới có khoảng 6–11 cửa hàng (các nguồn ghi khác nhau). Năm năm sau, lúc gọi vốn công khai, họ có khoảng 140 cửa hàng. Họ không bán ly cà phê, họ bán "nơi chốn thứ ba" giữa nhà và chỗ làm. Mỗi quán giống nhau về đồ uống, âm nhạc, cách chào khách.</p>
+<p><b>Bài học cho bạn:</b> chuẩn hoá trải nghiệm trước khi tăng số quán. Coi nhân viên là "partner": đào tạo và đãi ngộ tốt để quán nào cũng đúng một chất lượng. Chỉ gọi vốn lớn sau khi mô hình đã có lãi ở nhiều quán.</p>
+</article>
+<article>
+<h3>Lumen Tea · chuỗi trà và cà phê Việt</h3>
+<div class="tl" id="kat"></div>
+<p>Sau 5 năm, Lumen Tea mới có khoảng 10 quán. Năm thứ 7 họ có khoảng 45–50 quán, và tới năm thứ 9 đã vượt 110 quán. Họ thắng nhờ thiết kế không gian, nhờ thực đơn kết hợp trà và cà phê, và nhờ chọn mặt bằng đắc địa.</p>
+<p><b>Bài học cho bạn:</b> mất khoảng 5 năm mới có 10 quán, tốc độ chỉ đến khi mô hình đã chín. Báo chí cũng ghi nhận khách phải chờ lâu khi họ mở nhanh hơn năng lực vận hành. Hệ thống phải đi trước số quán.</p>
+</article>
+</div>
+<p class="note" style="margin-top:12px">Tên hai chuỗi đã được đổi. Số liệu lấy từ báo cáo và bài báo công khai, ghi "khoảng" vì các nguồn không thống nhất.</p>
+</div></section>
+
+<section class="band" id="khoang-cach" style="background:var(--card)"><div class="wrap">
+<h2>Bạn mạnh về dữ liệu và thương hiệu, yếu ở sổ sách và đội quản lý</h2>
+<p>Thang 1–5 dưới đây là đánh giá của mình dựa trên những gì đọc được trong máy bạn, không phải số đo. Chuỗi cần cả tám mảng đạt từ 4 trở lên.</p>
+<div class="rows score" id="score"></div>
+</div></section>
+
+<section class="band" id="lo-trinh"><div class="wrap">
+<h2>Năm giai đoạn, mỗi giai đoạn có một cửa phải qua</h2>
+<p>Chỉ sang giai đoạn sau khi đã qua "cửa", tức là con số chứng minh được, không phải cảm giác. Mốc thời gian chỉ để tham khảo, và vì bạn còn làm việc khác song song, nên lấy nhịp 5–6 giờ mỗi tuần.</p>
+<div class="stages" id="stages"></div>
+<div class="flag" style="margin-top:20px"><b>Nên nhân rộng thương hiệu nào?</b> Chưa nên quyết trước khi có ba tháng lãi lỗ của cả X Cafe và Y Coffee. Giả thuyết của mình: lấy <b>Y Coffee</b> làm thương hiệu, vì có linh vật và câu chuyện "cà phê chậm, ghế êm", giống cách Brewmont bán nơi chốn thứ ba. Nhưng mang theo động cơ sản phẩm của <b>X Cafe</b> (dòng ô long đang làm ra 69% doanh thu) và một mặt bằng gọn hơn có quầy mang đi, vì quán nhiều ghế êm thì khách ngồi lâu, mỗi ghế quay vòng ít. Tiêu chí chọn: lãi trên mỗi m², doanh thu trên mỗi ghế, bán mang đi được hay không, và khác biệt đến đâu.</div>
+</div></section>
+
+<section class="band" id="hoc-gi" style="background:var(--card)"><div class="wrap">
+<h2>12 tuần học, mỗi bài học là một việc làm thật ở quán</h2>
+<p>Người làm chuỗi cần sáu kỹ năng mà người chủ một quán chưa cần: đọc số, đo giá vốn, viết hệ thống, quản lý người, xây thương hiệu và mở rộng. Mỗi tuần đọc khoảng 2 giờ, làm khoảng 3–4 giờ. Bài tập luôn làm trên quán của chính bạn.</p>
+<div class="weeks" id="weeks"></div>
+</div></section>
+
+<section class="band" id="chi-so"><div class="wrap">
+<h2>Tám con số theo dõi mỗi tháng</h2>
+<p>Cột "Hiện tại" là của X Cafe. Mục tiêu là mốc phải đạt để qua cửa giai đoạn 1. Khi thêm cửa hàng trưởng, tỷ lệ lương sẽ tăng, nên mục tiêu lương để rộng hơn mức hiện nay.</p>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Chỉ số</th><th>Hiện tại</th><th>Mục tiêu GĐ1</th><th>Vì sao</th></tr></thead>
+<tbody id="kpi"></tbody>
+</table></div>
+</div></section>
+
+<section class="band" id="tuan-nay" style="background:var(--card)"><div class="wrap">
+<h2>Ba việc làm ngay trong tuần này</h2>
+<p>Đánh dấu khi xong. Dấu tích chỉ lưu trong trình duyệt của bạn.</p>
+<ul class="checks" id="checks"></ul>
+</div></section>
+
+<footer class="band"><div class="wrap">
+<h3 style="color:var(--ink)">Nguồn</h3>
+<ul>
+<li>Số liệu X Cafe: toàn bộ hoá đơn POS từ 30/07/2024 tới 11/11/2026 và báo cáo giá vốn tháng, trừ hoá đơn huỷ; tỷ lệ lương trên doanh thu tháng 10/2026; báo cáo "Từ quán trà đến chuỗi" trước đây (mặt bằng, lãi ròng luỹ kế).</li>
+<li>Ba quán còn lại: hồ sơ Google Maps đã soạn tháng 12/2026.</li>
+<li>Hai chuỗi tham khảo: báo cáo và bài báo công khai, tên đã được đổi.</li>
+</ul>
+</div></footer>
+
+<script>
+{
+const months=[['8/24',245.1],['9/24',223.4],['10/24',239.8],['11/24',220.8],['12/24',210.8],['1/25',222.0],['2/25',214.9],['3/25',230.4],['4/25',230.4],['5/25',257.3],['6/25',241.1],['7/25',267.1],['8/25',260.2],['9/25',268.2],['10/25',264.0],['11/25',230.6],['12/25',230.8],['1/26',235.2],['2/26',370.0],['3/26',301.9],['4/26',263.7],['5/26',256.3],['6/26',247.6],['7/26',243.3],['8/26',266.0],['9/26',287.5],['10/26',264.1]];
+const top=400;
+const avg=months.reduce((s,m)=>s+m[1],0)/months.length;
+const mEl=document.getElementById('months');
+mEl.innerHTML=months.map((m,i)=>`<div class="c">${i%3===2||m[0]==='2/26'?`<span class="val">${Math.round(m[1])}</span>`:''}<div class="bar${m[0]==='2/26'?' hi':''}" style="height:${m[1]/top*100}%"></div>${i%3===0?`<span class="lab">${m[0]}</span>`:''}</div>`).join('')+`<div class="avg" style="bottom:${avg/top*100}%"><span>trung bình ${Math.round(avg)} tr</span></div>`;
+const hours=[[7,1.0],[8,6.0],[9,9.4],[10,6.5],[11,4.0],[12,5.7],[13,6.2],[14,5.9],[15,4.2],[16,3.8],[17,2.8],[18,2.1],[19,4.8],[20,21.7],[21,13.5],[22,2.4]];
+document.getElementById('hours').innerHTML=hours.map(([h,v])=>`<div class="row"><span>${h}h</span><i class="${v>13?'hi':v<3?'lo':''}" style="width:${v/21.7*100}%"></i><em>${v.toLocaleString('vi-VN')}%</em></div>`).join('');
+const cats=[['Ô long sữa',39.5],['Ô long trái cây',29.4],['Cà phê',11.3],['Matcha',7.6],['Đồ ăn vặt',4.6],['Cold brew',4.0],['Khác',3.7]];
+document.getElementById('cats').innerHTML=cats.map(([n,v],i)=>`<div class="row" style="grid-template-columns:8.5em minmax(0,1fr) 3.6em"><span>${n}</span><i class="${i<2?'hi':''}" style="width:${v/39.5*100}%"></i><em>${v.toLocaleString('vi-VN')}%</em></div>`).join('');
+const tl=(id,rows,max)=>{document.getElementById(id).innerHTML=rows.map(([y,v,l])=>`<div class="row"><span>${y}</span><i style="width:${Math.max(1.5,Math.log10(v)/Math.log10(max)*100)}%"></i><em>${l}</em></div>`).join('')};
+tl('sbux',[['năm 1',1,'1 quán'],['năm 16',11,'6–11 quán'],['năm 21',140,'~140 quán'],['nay',40000,'~40.000']],40000);
+tl('kat',[['năm 1',1,'thành lập'],['năm 5',10,'~10 quán'],['năm 7',48,'45–50'],['năm 9',114,'110+ quán']],40000);
+const score=[['Thương hiệu',4,'Bộ nhận diện với ba linh vật, menu song ngữ, in ấn, tranh treo tường đã sẵn. Còn thiếu đăng ký nhãn hiệu.'],['Dữ liệu và hệ thống',4,'Có hai năm hoá đơn POS và phần mềm quản lý tự xây. Nhưng luồng lấy số liệu đang hỏng từ 13/11.'],['Sản phẩm',3,'Dòng ô long rõ bản sắc. Cần công thức định lượng bằng gram và ml cho từng món, và thực đơn gọn lại.'],['Tài chính từng quán',2,'Giá vốn là số khai báo. Chưa có lãi lỗ hằng tháng cho Y Coffee và Quán bánh mì Z.'],['Vận hành chuẩn',2,'Chưa thấy sổ tay SOP và checklist ca. Quán vẫn phụ thuộc vào chủ.'],['Con người',2,'Chưa có tầng cửa hàng trưởng, quán vẫn cần chủ có mặt.'],['Mặt bằng và mở rộng',2,'Cả bốn quán đều trong Khu Đô Thị X. Chưa có mô hình hoàn vốn cho quán mới.'],['Vốn và pháp lý',1,'Cần pháp nhân công ty, sổ sách kế toán và nhãn hiệu trước khi gọi vốn.']];
+document.getElementById('score').innerHTML=score.map(([n,s,t])=>`<div><div class="row"><b>${n}</b><i class="${s<=2?'':'hi'}" style="width:${s*20}%"></i><em>${s}/5</em></div><p>${t}</p></div>`).join('');
+const stages=[
+['GĐ 0 · Dọn nền','đến tháng 3/2027',['Sửa đăng nhập cho luồng lấy số liệu POS và lấy bù từ 12/11','Kiểm kho đầu và cuối tháng, định lượng 15 món bán chạy để có giá vốn thật','Lập lãi lỗ hằng tháng cho X Cafe, Y Coffee, Quán bánh mì Z','Hoàn tất đổi tên Y Coffee trên Google, mỗi quán có số điện thoại riêng'],'Ba tháng liền có lãi lỗ thật cho từng quán, giá vốn đo bằng kiểm kho.',true],
+['GĐ 1 · Biến quán thành cỗ máy','tháng 4–9/2027',['Mở bán mang về và giao hàng (GrabFood, ShopeeFood), có ly và túi theo thương hiệu','Gọn thực đơn từ 64 xuống khoảng 40 món, đẩy combo đồ uống và đồ ăn vặt để tăng giá trị mỗi hoá đơn','Lấp khung 17h–19h bằng ưu đãi tan làm và bài đăng lúc 17h','Chạy tích điểm Zalo để biết khách quen quay lại bao nhiêu lần'],'Doanh thu mỗi ngày tăng 20% (X Cafe từ 8,9 lên 10,7 triệu), lãi ròng từ 20% trở lên sau khi trả lương chủ, quán chạy bốn tuần không cần bạn.',false],
+['GĐ 2 · Viết công thức nhân bản','tháng 10/2027 – 3/2028',['Chọn một thương hiệu để nhân rộng theo tiêu chí ở dưới','Sổ tay vận hành: công thức, SOP mở và đóng ca, vệ sinh, xử lý phàn nàn','Đào tạo một cửa hàng trưởng, có KPI và thưởng theo lãi quán','Thành lập công ty, đăng ký nhãn hiệu, làm mô hình hoàn vốn quán mới'],'Một cửa hàng trưởng tự vận hành quán theo sổ tay. Mô hình quán mới hoàn vốn trong 18 tháng trở xuống.',false],
+['GĐ 3 · Quán thứ hai ngoài Khu Đô Thị X','năm 2028',['Chọn mặt bằng có khách đi bộ và khách mang đi, ví dụ khu đô thị lân cận hoặc nội thành Hà Nội','Khai trương bằng đúng sổ tay, đo từng tuần so với quán gốc','Bắt đầu sơ chế tập trung (cốt trà, syrup, kem) để giữ vị giống nhau'],'Sau 6 tháng, quán mới đạt 80% doanh thu quán gốc và có lãi.',false],
+['GĐ 4 · Chuỗi 5–10 quán','2029–2030',['Thuê quản lý vùng, kế toán, người lo thương hiệu','Bếp hoặc kho trung tâm, mua hàng tập trung','Vay ngân hàng hoặc tìm nhà đầu tư dựa trên số liệu lãi của nhiều quán'],'Mỗi quán đều có lãi, văn phòng chuỗi tự trả lương được. Lúc đó mới tính tới 30 quán trở lên hoặc nhượng quyền.',false]];
+document.getElementById('stages').innerHTML=stages.map(([n,t,items,gate,now])=>`<div class="stage${now?' now':''}"><h3 class="stage-name">${n}<small>${t}${now?' · bạn đang ở đây':''}</small></h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul><div class="gate"><b>Cửa phải qua</b>${gate}</div></div>`).join('');
+const weeks=[
+['Tuần 1–2','Đọc số','Lãi lỗ (P&L), chi phí chính (giá vốn cộng lương), điểm hoà vốn, dòng tiền.','Restaurant Success by the Numbers (Roger Fields); Financial Intelligence for Entrepreneurs (Berman và Knight).','Lập lãi lỗ tháng 11 cho X Cafe và Y Coffee, tính điểm hoà vốn mỗi ngày.'],
+['Tuần 3–4','Đo giá vốn thật','Định lượng công thức, kiểm kho, hao hụt, giá vốn lý thuyết so với thực tế.','Phần tính giá vốn công thức trong sách của Roger Fields.','Định lượng 15 món bán chạy bằng gram và ml, kiểm kho đầu và cuối tháng, so với 32,8% đang khai báo.'],
+['Tuần 5–6','Viết hệ thống','Quán phải chạy được nhờ quy trình chứ không nhờ chủ. Checklist ca, SOP pha chế.','The E-Myth Revisited (Michael Gerber); The Checklist Manifesto (Atul Gawande).','Viết SOP mở ca, đóng ca và pha 10 món chính, quay video ngắn cho từng món.'],
+['Tuần 7–8','Quản lý con người','Tuyển đúng người, đào tạo, cửa hàng trưởng, văn hoá phục vụ.','Setting the Table (Danny Meyer); Who: The A Method for Hiring (Smart và Street).','Chọn một người làm cửa hàng trưởng, giao KPI doanh thu, giá vốn, đánh giá, và thưởng theo lãi.'],
+['Tuần 9–10','Thương hiệu và khách quen','Câu chuyện thương hiệu, trải nghiệm tại quán, khách quay lại, Google và Zalo.','Building a StoryBrand (Donald Miller); Purple Cow (Seth Godin).','Viết sổ tay thương hiệu một trang cho thương hiệu muốn nhân rộng, chạy tích điểm Zalo ở một quán.'],
+['Tuần 11–12','Mở rộng','Chọn mặt bằng, mô hình tài chính quán mới, pháp nhân, nhãn hiệu, vốn.','Scaling Up (Verne Harnish); Traction (Gino Wickman).','Lập mô hình hoàn vốn cho quán thứ hai, tìm hiểu thủ tục đăng ký nhãn hiệu và chuyển từ hộ kinh doanh lên công ty.']];
+document.getElementById('weeks').innerHTML=weeks.map(([w,n,learn,book,task])=>`<article class="week" style="background:var(--bg)"><span class="wk">${w}</span><h3>${n}</h3><p style="margin:0">${learn}</p><span class="book">Đọc: ${book}</span><div class="task"><b>Làm:</b> ${task}</div></article>`).join('');
+const kpi=[['Doanh thu mỗi ngày','8,89 tr','10,7 tr','Đòn bẩy lớn nhất khi mặt bằng và lương gần như cố định'],['Hoá đơn mỗi ngày','105','120','Thêm khách nhờ mang về và khung 17h–19h'],['Giá trị mỗi hoá đơn','80.700 ₫','90.000 ₫','Combo và món kèm, không cần thêm khách'],['Mang về và giao hàng','0,4%','10%','Phá trần số ghế'],['Giá vốn','32,8% (khai báo)','đo thật, ≤ 33%','Biết lãi thật trước khi nhân bản'],['Lương trên doanh thu','11,1%','≤ 18%, kể cả cửa hàng trưởng','Có tầng quản lý thì chủ mới rời quán được'],['Món bán dưới 0,5%','23 món','≤ 8 món','Thực đơn gọn thì đào tạo nhanh, ít hao hụt'],['Số ngày chủ không có mặt','gần như 0','28 ngày liền','Phép thử thật của một mô hình nhân bản được']];
+document.getElementById('kpi').innerHTML=kpi.map(([a,b,c,d])=>`<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td><td>${d}</td></tr>`).join('');
+const checks=[['c1','Sửa đăng nhập POS cho luồng lấy số liệu X Cafe (lỗi từ 13/11) và lấy bù số liệu'],['c2','Kiểm kho cuối tháng 12, định lượng 15 món bán chạy để có giá vốn thật'],['c5','Lấy doanh thu Y Coffee và Quán bánh mì Z tháng 10–11 để lập lãi lỗ cả ba quán']];
+let saved={};try{saved=JSON.parse(localStorage.getItem('chu-quan-checks')||'{}')}catch(e){}
+const cEl=document.getElementById('checks');
+cEl.innerHTML=checks.map(([id,t])=>`<li><label><input type="checkbox" id="${id}"${saved[id]?' checked':''}><span>${t}</span></label></li>`).join('');
+cEl.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('chu-quan-checks',JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>
