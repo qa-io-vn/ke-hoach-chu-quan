@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Từ Y Coffee tới CoffeeMaster</title>
-<meta name="claude:search" content="Trang kế hoạch cho chủ quán: phân tích số liệu bán hàng của các quán, so sánh với cách hai chuỗi lớn đã lớn lên, lộ trình năm giai đoạn và kế hoạch học 12 tuần. Có biểu đồ doanh thu theo tháng và theo giờ, bảng chỉ số mục tiêu và danh sách việc cần làm ngay. Giống một bản kế hoạch kinh doanh kiêm lộ trình phát triển chuỗi cà phê, trà sữa.">
+<meta name="claude:search" content="Trang kế hoạch cho chủ quán: phân tích số liệu bán hàng của các quán, so sánh với cách hai chuỗi lớn đã lớn lên, lộ trình năm giai đoạn, bốn chiến lược để chọn kèm kế hoạch 12 tháng, và kế hoạch học 12 tuần. Có biểu đồ doanh thu theo tháng và theo giờ, bảng chỉ số mục tiêu và danh sách việc cần làm ngay. Giống một bản kế hoạch kinh doanh kiêm lộ trình phát triển chuỗi cà phê, trà sữa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
 <style>
@@ -87,6 +87,49 @@ td b{color:var(--datInk)}
 .checks label{display:flex;gap:12px;align-items:flex-start;background:var(--card);border-radius:12px;padding:14px;cursor:pointer;min-height:44px}
 .checks input{width:22px;height:22px;flex:none;accent-color:var(--dat);margin-top:2px}
 .checks input:checked+span{text-decoration:line-through;opacity:.6}
+.quiz{display:grid;gap:16px;margin:14px 0 8px}
+.quiz fieldset{border:0;padding:0;margin:0}
+.quiz legend{font-weight:700;margin-bottom:8px;padding:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;min-height:44px;font-size:15px}
+.opts input{accent-color:var(--dat);width:18px;height:18px;margin:0;flex:none}
+.opts label:has(input:checked){border-color:var(--dat);box-shadow:inset 0 0 0 1px var(--dat)}
+.quiz-out{background:var(--bg);border-radius:16px;padding:16px 18px;margin:12px 0 32px}
+.quiz-out .row{grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.4em}
+.quiz-out button,.strat button{font:inherit;font-weight:700;background:var(--ink);color:var(--bg);border:0;border-radius:999px;padding:11px 18px;cursor:pointer;min-height:44px}
+.strats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:18px}
+.strat{background:var(--bg);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;border:2px solid transparent}
+.strat.on{border-color:var(--dat)}
+.strat .key{font-weight:700;font-size:14px;color:var(--datInk)}
+.strat .tag{font-weight:600;margin:0}
+.strat p{font-size:15px;margin:0}
+.strat ul{margin:0;padding-left:18px;font-size:15px}
+.strat .lab{font-size:13px;font-weight:700;color:var(--soft);text-transform:uppercase;letter-spacing:.04em}
+.strat button{margin-top:auto}
+.strat.on button{background:var(--dat);color:#2B1D16}
+.plan12{margin-top:36px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:14px}
+.q{background:var(--bg);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.q.shared{border:2px dashed var(--line)}
+.q .when{font-size:14px;font-weight:700;color:var(--datInk)}
+.q ul{margin:0;padding-left:18px;font-size:15px}
+.q .kpi{margin-top:auto;font-size:14px;background:var(--card);border-radius:10px;padding:8px 10px}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin-top:14px}
+.duo div{background:var(--bg);border-radius:14px;padding:14px 16px;font-size:15px}
+.duo b{display:block;color:var(--datInk);margin-bottom:4px}
+.empty{background:var(--bg);border-radius:14px;padding:18px;color:var(--soft)}
+.formula{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 6px}
+.formula .t{background:var(--card);border-radius:12px;padding:12px 16px;font-weight:700}
+.formula .t.res{background:var(--ink);color:var(--bg)}
+.formula .op{font-family:'Baloo 2',sans-serif;font-size:28px;font-weight:800;color:var(--datInk)}
+#gd0 .q{background:var(--card)}
+#gd0 .q .kpi{background:var(--bg)}
+.gd0-pl{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;margin-top:10px}
+.side{background:var(--card);border-radius:16px;padding:18px;display:grid;gap:10px;font-size:15px}
+.side p{margin:0}
+.gatelist{margin:10px 0 0;padding-left:22px;display:grid;gap:8px}
+.gd0-h{margin-top:36px}
+@media(max-width:820px){.gd0-pl{grid-template-columns:minmax(0,1fr)}}
 footer{color:var(--soft);font-size:14px}
 footer li{margin-bottom:4px}
 .note{font-size:14px;color:var(--soft)}
@@ -132,7 +175,7 @@ footer li{margin-bottom:4px}
 </header>
 
 <nav class="toc" aria-label="Mục lục"><div class="scroll">
-<a href="#phan-tich">Phân tích</a><a href="#cac-quan">Các quán</a><a href="#so-sanh">Hai chuỗi tham khảo</a><a href="#khoang-cach">Khoảng cách</a><a href="#lo-trinh">Lộ trình</a><a href="#hoc-gi">Học gì</a><a href="#chi-so">Chỉ số</a><a href="#tuan-nay">Việc tuần này</a>
+<a href="#phan-tich">Phân tích</a><a href="#cac-quan">Các quán</a><a href="#so-sanh">Hai chuỗi tham khảo</a><a href="#khoang-cach">Khoảng cách</a><a href="#lo-trinh">Lộ trình</a><a href="#chien-luoc">Chiến lược</a><a href="#gd0">GĐ 0 chi tiết</a><a href="#hoc-gi">Học gì</a><a href="#chi-so">Chỉ số</a><a href="#tuan-nay">Việc tuần này</a>
 </div></nav>
 
 <section class="band" id="phan-tich"><div class="wrap">
@@ -209,7 +252,50 @@ footer li{margin-bottom:4px}
 <h2>Năm giai đoạn, mỗi giai đoạn có một cửa phải qua</h2>
 <p>Chỉ sang giai đoạn sau khi đã qua "cửa", tức là con số chứng minh được, không phải cảm giác. Mốc thời gian chỉ để tham khảo, và vì bạn còn làm việc khác song song, nên lấy nhịp 5–6 giờ mỗi tuần.</p>
 <div class="stages" id="stages"></div>
-<div class="flag" style="margin-top:20px"><b>Nên nhân rộng thương hiệu nào?</b> Chưa nên quyết trước khi có ba tháng lãi lỗ của cả X Cafe và Y Coffee. Giả thuyết của mình: lấy <b>Y Coffee</b> làm thương hiệu, vì có linh vật và câu chuyện "cà phê chậm, ghế êm", giống cách CoffeeMaster bán nơi chốn thứ ba. Nhưng mang theo động cơ sản phẩm của <b>X Cafe</b> (dòng ô long đang làm ra 69% doanh thu) và một mặt bằng gọn hơn có quầy mang đi, vì quán nhiều ghế êm thì khách ngồi lâu, mỗi ghế quay vòng ít. Tiêu chí chọn: lãi trên mỗi m², doanh thu trên mỗi ghế, bán mang đi được hay không, và khác biệt đến đâu.</div>
+<div class="flag" style="margin-top:20px"><b>Nên nhân rộng thương hiệu nào?</b> Chưa nên quyết trước khi có ba tháng lãi lỗ của cả X Cafe và Y Coffee. Giả thuyết của mình: lấy <b>Y Coffee</b> làm thương hiệu, vì có linh vật và câu chuyện "cà phê chậm, ghế êm", giống cách CoffeeMaster bán nơi chốn thứ ba. Nhưng mang theo động cơ sản phẩm của <b>X Cafe</b> (dòng ô long đang làm ra 69% doanh thu) và một mặt bằng gọn hơn có quầy mang đi, vì quán nhiều ghế êm thì khách ngồi lâu, mỗi ghế quay vòng ít. Tiêu chí chọn: lãi trên mỗi m², doanh thu trên mỗi ghế, bán mang đi được hay không, và khác biệt đến đâu. <a href="#chien-luoc">Xem bốn chiến lược để chọn.</a></div>
+</div></section>
+
+<section class="band" id="chien-luoc" style="background:var(--card)"><div class="wrap">
+<h2>Bốn chiến lược cho năm 2027, bạn chọn một</h2>
+<p>Ba tháng đầu năm 2027 giống nhau cho mọi chiến lược: GĐ 0 · Dọn nền. Từ tháng 4/2027 mỗi chiến lược đi một hướng. Đây là đề xuất của mình dựa trên số liệu X Cafe; các mục tiêu là mốc đề xuất, nên chỉnh lại khi đã có lãi lỗ thật.</p>
+<h3 style="margin-top:24px">Bốn câu hỏi để thu hẹp lựa chọn</h3>
+<form class="quiz" id="quiz"></form>
+<div class="quiz-out" id="quizOut" aria-live="polite"></div>
+<h3>So sánh nhanh</h3>
+<div class="scroll"><table class="stack"><thead><tr><th></th><th>A · Đào sâu X Cafe</th><th>B · Y Coffee làm thương hiệu chính</th><th>C · Quầy mang đi</th><th>D · Gọn danh mục</th></tr></thead><tbody id="cmp"></tbody></table></div>
+<div class="strats" id="strats"></div>
+<div class="plan12" id="plan12" aria-live="polite"></div>
+</div></section>
+
+<section class="band" id="gd0"><div class="wrap">
+<h2>GĐ 0 chi tiết: dọn nền từ nay tới hết tháng 3/2027</h2>
+<p>Dù chọn chiến lược nào cũng bắt đầu ở đây. Giai đoạn này không thêm khách, nhưng mọi quyết định sau đều dựa vào số của nó. <b>Cửa phải qua:</b> ba tháng liền có lãi lỗ thật cho từng quán, với giá vốn đo bằng kiểm kho.</p>
+<h3 class="gd0-h">Bốn mảng việc, mỗi mảng có điểm xong rõ ràng</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Mảng</th><th>Việc cần làm</th><th>Xong khi</th></tr></thead><tbody>
+<tr><td><b>Số liệu</b></td><td>Sửa đăng nhập POS, lấy bù số liệu từ 12/11, báo ngay khi luồng chạy lỗi.</td><td>Báo cáo mỗi sáng có số hôm qua, 30 ngày liền.</td></tr>
+<tr><td><b>Giá vốn</b></td><td>Định lượng 15 món bán chạy bằng gram và ml, kiểm kho ngày cuối mỗi tháng.</td><td>Có giá vốn đo thật, đặt cạnh 32,8% khai báo.</td></tr>
+<tr><td><b>Lãi lỗ</b></td><td>Một mẫu lãi lỗ chung cho X Cafe, Y Coffee, Quán bánh mì Z, chốt trước ngày 10 hằng tháng.</td><td>Đủ tháng 1, 2, 3/2027 cho cả ba quán.</td></tr>
+<tr><td><b>Google và điện thoại</b></td><td>Hoàn tất đổi tên Y Coffee trên Google, mỗi quán một số điện thoại riêng.</td><td>Hồ sơ Google từng quán đúng tên, đúng số.</td></tr>
+</tbody></table></div>
+<h3 class="gd0-h">Lịch theo tháng: mỗi tháng một lần kiểm kho, mỗi lần một bảng lãi lỗ</h3>
+<div class="qs"><div class="q "><span class="when">21–31/12/2026</span><h3 style="margin:0">Chặn lỗi</h3><ul><li>Sửa đăng nhập POS, lấy bù từ 12/11</li><li>Kiểm kho 31/12: mốc tồn đầu tiên</li><li>Chọn 15 món bán chạy để định lượng</li></ul><div class="kpi"><b>Đích:</b> Số liệu POS chạy lại mỗi sáng</div></div><div class="q "><span class="when">Tháng 1/2027</span><h3 style="margin:0">Đo</h3><ul><li>Định lượng 15 món bán chạy bằng gram và ml</li><li>Dựng mẫu lãi lỗ chung</li><li>Lấy doanh thu Y Coffee và Quán bánh mì Z</li><li>Kiểm kho 31/1</li></ul><div class="kpi"><b>Đích:</b> Có công thức định lượng 15 món</div></div><div class="q "><span class="when">Tháng 2/2027</span><h3 style="margin:0">Lãi lỗ đầu tiên</h3><ul><li>Lãi lỗ tháng 1 với giá vốn thật</li><li>Kiểm kho trước nghỉ Tết và ngày 28/2</li><li>Đổi tên Y Coffee trên Google</li></ul><div class="kpi"><b>Đích:</b> Giá vốn thật tháng 1 đặt cạnh 32,8% khai báo</div></div><div class="q "><span class="when">Tháng 3/2027</span><h3 style="margin:0">Sửa chỗ lệch</h3><ul><li>Lãi lỗ tháng 2</li><li>So giá vốn đo với lý thuyết, sửa món lệch</li><li>Kiểm kho 31/3</li></ul><div class="kpi"><b>Đích:</b> Biết món nào hao hụt nhiều nhất</div></div><div class="q shared"><span class="when">Đầu tháng 4/2027</span><h3 style="margin:0">Qua cửa</h3><ul><li>Lãi lỗ tháng 3</li><li>Đủ ba tháng cho ba quán</li><li>Quyết định sang GĐ 1 theo chiến lược đã chọn</li></ul><div class="kpi"><b>Đích:</b> Ba tháng lãi lỗ thật</div></div></div>
+<p class="note" style="margin-top:10px">Tháng 2 có Tết, doanh thu sẽ vọt như tháng 2/2026 (370 tr), nên đừng lấy tháng 2 làm chuẩn. Kiểm kho trước kỳ nghỉ để tách hao hụt dịp Tết.</p>
+<h3 class="gd0-h">Giá vốn thật đến từ kho, không từ giá bán</h3>
+<div class="formula"><span class="t">Tồn đầu tháng</span><span class="op">+</span><span class="t">Nhập trong tháng</span><span class="op">−</span><span class="t">Tồn cuối tháng</span><span class="op">=</span><span class="t res">Nguyên liệu đã dùng</span></div>
+<p>Chia cho doanh thu cùng tháng, ra giá vốn thật tính bằng %. Giá vốn lý thuyết là số ly bán × định lượng × giá nguyên liệu; phần chênh giữa hai con số là hao hụt: đổ bỏ, pha sai, mất mát. Kiểm sau khi đóng ca ngày cuối tháng, cân bằng gram, cùng một người và một danh sách mỗi tháng.</p>
+<h3 class="gd0-h">Một trang lãi lỗ mỗi quán, chốt trước ngày 10</h3>
+<div class="gd0-pl">
+<div class="scroll"><table class="stack"><thead><tr><th>Dòng</th><th>Lấy số ở đâu</th></tr></thead><tbody><tr><td>Doanh thu</td><td>POS, trừ hoá đơn huỷ</td></tr><tr><td>Giá vốn</td><td>Kiểm kho: tồn đầu + nhập − tồn cuối</td></tr><tr><td>Lương</td><td>Bảng lương, tính cả lương của bạn</td></tr><tr><td>Mặt bằng</td><td>Tiền thuê chia theo tháng</td></tr><tr><td>Điện, nước, gas</td><td>Hoá đơn trong tháng</td></tr><tr><td>Phí thẻ, ví, app giao hàng</td><td>Sao kê ngân hàng và app</td></tr><tr><td>Marketing, quà tặng</td><td>Sổ chi, kể cả quà khuyến mãi</td></tr><tr><td>Sửa chữa, máy móc</td><td>Giá máy chia đều theo số tháng dùng</td></tr><tr><td><b>Lãi ròng</b></td><td><b>Doanh thu trừ tất cả dòng trên</b></td></tr></tbody></table></div>
+<div class="side"><h3 style="margin:0">Đọc ba tỷ lệ trước</h3><p>Giá vốn, lương, mặt bằng: mỗi cái chia cho doanh thu.</p><p>X Cafe tháng 10: lương 11,1% doanh thu. Mặt bằng khoảng 10,2% theo báo cáo chuỗi trước.</p><p>Ghi cả lương của bạn: quán chỉ lãi thật khi trả được người thay bạn.</p><p>Cùng một mẫu cho mọi quán thì mới so được, và ba tháng này là đầu vào để chọn thương hiệu nhân rộng.</p></div>
+</div>
+<h3 class="gd0-h">Cửa GĐ 0: đủ năm điều này thì sang GĐ 1</h3>
+<ol class="gatelist">
+<li>Lãi lỗ tháng 1, 2 và 3/2027 cho X Cafe, Y Coffee và Quán bánh mì Z.</li>
+<li>Giá vốn X Cafe đo bằng kiểm kho, mục tiêu không quá 33%.</li>
+<li>Số liệu POS về mỗi sáng, 30 ngày liền không lỗi.</li>
+<li>Hồ sơ Google từng quán đúng tên, có số điện thoại riêng.</li>
+<li>Biết quán nào lãi nhất trên mỗi m² và mỗi ghế, để chọn thương hiệu ở GĐ 2.</li>
+</ol>
 </div></section>
 
 <section class="band" id="hoc-gi" style="background:var(--card)"><div class="wrap">
@@ -280,6 +366,59 @@ let saved={};try{saved=JSON.parse(localStorage.getItem('chu-quan-checks')||'{}')
 const cEl=document.getElementById('checks');
 cEl.innerHTML=checks.map(([id,t])=>`<li><label><input type="checkbox" id="${id}"${saved[id]?' checked':''}><span>${t}</span></label></li>`).join('');
 cEl.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('chu-quan-checks',JSON.stringify(saved))}catch(err){}});
+}
+
+{
+const S=[
+{id:'A',name:'Đào sâu X Cafe',tag:'Làm quán đang lãi lãi hơn, chưa mở quán mới.',idea:'Dồn sức 12 tháng vào X Cafe: mở mang về và giao hàng, lấp giờ thấp điểm, gọn thực đơn, tăng giá trị mỗi hoá đơn. Y Coffee chạy ổn định, chưa mở thêm quán nào.',why:['Mang về và giao hàng mới chiếm 0,4% doanh thu.','Khung 17h–19h chỉ có 4,9% doanh thu.','Hoá đơn tháng 10 nhỏ nhất từ khi mở: 80.700 ₫.'],money:'Thấp. Tiền đi vào ly và túi có thương hiệu, ảnh món cho app, phí sàn giao hàng.',risk:'Thấp. Phí sàn có thể ăn vào lãi nếu bán cùng giá tại quán, nên giá trên app phải tính riêng.',weak:'Không tạo ra thương hiệu mới để nhân rộng; hết năm vẫn phải chọn.',gate:'Doanh thu mỗi ngày 10,7 tr, mang về và giao hàng 10%, lãi ròng từ 20% sau khi trả lương chủ.',stop:'Sau 6 tháng trên app mà giao hàng dưới 5% doanh thu thì thôi đẩy app, dồn sức cho tại quán và tích điểm.',plan:[
+['Quý 2/2027','Mở cửa ra ngoài',['Lên GrabFood và ShopeeFood với khoảng 15 món, giá app tính riêng','Ly, túi, tem niêm phong có thương hiệu','Gọn thực đơn từ 64 xuống khoảng 40 món'],'Mang về và giao hàng đạt 5% doanh thu'],
+['Quý 3/2027','Lấp giờ trống',['Ưu đãi tan làm 17h–19h, đăng bài lúc 17h','Combo đồ uống và đồ ăn vặt','Tích điểm Zalo, đo khách quay lại'],'17h–19h lên 8% doanh thu, hoá đơn 85.000 ₫'],
+['Quý 4/2027','Rời quán',['Chọn và đào tạo cửa hàng trưởng, thưởng theo lãi','Viết sổ tay vận hành (SOP)','Bốn tuần liền chủ không có mặt'],'Doanh thu ngày 10,7 tr, mang về 10%'],
+['Quý 1/2028','Quyết hướng nhân bản',['Dùng ba quý lãi lỗ để chọn thương hiệu nhân rộng','Lập mô hình hoàn vốn quán thứ hai'],'Lãi ròng từ 20% sau lương chủ']]},
+{id:'B',name:'Y Coffee làm thương hiệu chính',tag:'Xây thương hiệu sẽ nhân rộng, chạy bằng sản phẩm của X Cafe.',idea:'Biến Y Coffee thành thương hiệu mẹ: đưa dòng ô long bán chạy của X Cafe vào Y Coffee, làm món và đồ lưu niệm theo ba linh vật, chăm Google Maps và cuối tuần. Cuối năm thiết kế mẫu “Y Coffee gọn” có quầy mang đi để làm quán thứ hai.',why:['Y Coffee có bộ nhận diện mạnh nhất: ba linh vật, menu, in ấn, tranh.','Ô long làm ra 68,9% doanh thu X Cafe: động cơ sản phẩm đã chứng minh.','Thứ Bảy và Chủ Nhật là 40,2% doanh thu: cuối tuần là sân khấu cho thương hiệu.'],money:'Vừa. Đào tạo pha ô long ở Y Coffee, đồ lưu niệm, chụp ảnh, sự kiện cuối tuần, thiết kế quán mẫu.',risk:'Vừa. Y Coffee chưa có số lãi: nếu GĐ 0 cho thấy Y Coffee lỗ, chiến lược này phải dừng.',weak:'Ghế êm làm khách ngồi lâu, mỗi ghế quay vòng ít, nên quán mẫu phải khác quán gốc.',gate:'Y Coffee có lãi ba tháng liền, ô long chiếm từ 30% doanh thu Y Coffee, có bản thiết kế và mô hình hoàn vốn “Y Coffee gọn”.',stop:'Hết quý 3/2027 mà Y Coffee vẫn lỗ thì quay về chiến lược A.',plan:[
+['Quý 2/2027','Ghép sản phẩm',['Đưa 6–8 món ô long bán chạy của X Cafe vào Y Coffee','Ba món riêng cho ba linh vật','Hoàn tất tên mới trên Google Maps, ảnh món mới'],'Ô long đạt 20% doanh thu Y Coffee'],
+['Quý 3/2027','Làm thương hiệu sống',['Ly, túi, sticker linh vật; bán đồ lưu niệm','Mỗi tháng một sự kiện cuối tuần','Tích điểm Zalo chung cho X Cafe và Y Coffee'],'Y Coffee có lãi, mỗi tuần có đánh giá Google mới'],
+['Quý 4/2027','Đóng gói',['Sổ tay thương hiệu và sổ tay vận hành Y Coffee','Thiết kế “Y Coffee gọn” có quầy mang đi','Mô hình hoàn vốn quán mẫu'],'Ô long đạt 30% doanh thu Y Coffee'],
+['Quý 1/2028','Tìm mặt bằng',['Thành lập công ty, đăng ký nhãn hiệu Y Coffee','Tìm mặt bằng quán thứ hai ngoài Khu Đô Thị X'],'Hoàn vốn dự tính trong 18 tháng trở xuống']]},
+{id:'C',name:'Quầy mang đi',tag:'Nhiều điểm bán nhỏ, chỉ bán món chạy nhất.',idea:'Lấy 12–15 món bán chạy nhất của X Cafe, bán ở quầy nhỏ gần trường học, văn phòng và khu dân cư. Cốt trà, syrup, kem nấu sẵn ở X Cafe rồi chở đi, nên mỗi quầy chỉ cần một hai người.',why:['Năm món bán chạy nhất làm ra 33,8% doanh thu.','Ô long sữa và trái cây là 68,9%: thực đơn ngắn vẫn đủ bản sắc.','Mang về gần như bằng 0: thị trường mang đi chưa được khai thác.'],money:'Vừa cho mỗi quầy, nhưng nhân nhanh. Tiền đi vào quầy, máy, mặt bằng, xe chở hàng và chỗ sơ chế.',risk:'Vừa đến cao. Nhu cầu mang đi chưa được chứng minh, mỗi quầy là một hợp đồng mặt bằng, giữ vị giống nhau khó hơn.',weak:'Đối đầu trực tiếp với trà sữa giá rẻ, ít chỗ để kể chuyện thương hiệu.',gate:'Quầy thử cuối tuần bán đều, quầy đầu tiên hoà vốn trong 4 tháng.',stop:'Quầy đầu tiên chưa hoà vốn sau 4 tháng thì đóng và quay về chiến lược A.',plan:[
+['Quý 2/2027','Đo nhu cầu',['Mở mang về ở X Cafe, xem món nào đi được','Quầy tạm cuối tuần ở Khu Đô Thị X trong 8 tuần'],'Đếm số ly mỗi ngày của quầy tạm (đo trước, chưa đặt mục tiêu)'],
+['Quý 3/2027','Chuẩn hoá',['Nấu cốt trà tập trung, ghi hạn dùng','Công thức đo bằng ml cho 12–15 món','Tìm mặt bằng quầy đầu tiên'],'Hai người pha cho ra cùng một vị'],
+['Quý 4/2027','Quầy đầu tiên',['Mở quầy đầu tiên','So doanh thu, giá vốn, lương hằng tuần với X Cafe'],'Hoà vốn theo tháng'],
+['Quý 1/2028','Nhân hoặc dừng',['Hoà vốn thì mở quầy 2 và 3','Không hoà vốn thì đóng quầy'],'Hoà vốn trong 4 tháng']]},
+{id:'D',name:'Gọn danh mục',tag:'Bớt mô hình, gom sức và vốn về một bộ máy.',idea:'Trước khi mở thêm, làm gọn những gì đang có: hoãn Quán ốc W, cho mặt bằng Quán bánh mì Z bán đồ uống X Cafe mang đi buổi chiều hoặc cho thuê lại nửa ngày, gom các quán về một kho, một sổ sách, một lịch ca.',why:['Bốn thương hiệu, bốn kiểu quán, một người chủ.','Mặt bằng Quán bánh mì Z bỏ trống từ trưa.','Hải sản tươi khó chuẩn hoá, khó làm chuỗi.'],money:'Thấp, có thể thu tiền về từ mặt bằng hoặc vốn chưa dùng cho Quán ốc W.',risk:'Thấp. Doanh thu không tăng nhanh, và phải nói chuyện với nhân viên, chủ nhà.',weak:'Không tự tạo tăng trưởng: nên đi cùng A hoặc B.',gate:'Mỗi quán còn lại có lãi lỗ riêng và đều có lãi, giờ bạn dành cho vận hành giảm một nửa.',stop:'Không cần điểm dừng: đây là dọn nhà, xong thì sang A hoặc B.',plan:[
+['Quý 2/2027','Quyết từng quán',['Quyết Quán ốc W: hoãn, nhượng lại hay mở','Quán bánh mì Z buổi chiều: thử bán đồ uống X Cafe mang đi 8 tuần'],'Các quán còn lại đều có lãi'],
+['Quý 3/2027','Một bộ máy',['Một kho và một người mua hàng cho các quán','Một lịch ca, nhân viên làm được hai quán'],'Giờ bạn dành cho vận hành giảm một nửa'],
+['Quý 4/2027','Chuyển hướng',['Chọn A hoặc B cho năm 2028','Dồn vốn đã gom vào hướng đó'],'Có sẵn vốn cho bước tiếp theo']]}];
+const shared=['Quý 1/2027 · chung','GĐ 0 · Dọn nền',['Sửa luồng số liệu POS, lấy bù từ 12/11','Kiểm kho cuối mỗi tháng, định lượng 15 món','Lãi lỗ tháng 1–3 cho ba quán','Đổi tên Y Coffee trên Google, tách số điện thoại'],'Ba tháng lãi lỗ thật cho từng quán'];
+const cmp=[['Vốn thêm năm 2027','Thấp','Vừa','Vừa, theo từng quầy','Thấp, có thể thu về'],['Rủi ro','Thấp','Vừa','Vừa đến cao','Thấp'],['Điểm bán mới sớm nhất','Năm 2028','Quán mẫu năm 2028','Quầy đầu tiên cuối 2027','Không mở thêm năm 2027'],['Giờ của bạn mỗi tuần','5–6 giờ','8–12 giờ','15 giờ trở lên','5–6 giờ'],['Dựa vào','X Cafe đang lãi','Thương hiệu Y Coffee và dòng ô long','Món bán chạy, sơ chế được','Bớt việc, gom vốn'],['Điểm yếu','Chưa tạo thương hiệu để nhân rộng','Y Coffee chưa có số lãi','Mang về chưa được chứng minh','Không tự tăng trưởng']];
+document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr><td><b>${r[0]}</b></td>${r.slice(1).map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+const Q=[['von','Trong 12 tháng tới, bạn bỏ thêm được bao nhiêu vốn?',[['Ít, chủ yếu dùng tiền quán làm ra',[2,1,0,2]],['Vừa, đủ cho một quán nhỏ',[1,2,1,1]],['Nhiều, đủ cho vài điểm bán',[0,2,2,0]]]],['gio','Mỗi tuần bạn dành cho quán bao nhiêu giờ?',[['5–6 giờ',[1,1,0,2]],['10–15 giờ',[2,2,1,1]],['Gần như toàn thời gian',[1,1,2,0]]]],['ruiro','Một năm không lãi thêm, bạn thấy sao?',[['Không ổn, tôi cần an toàn',[2,0,0,2]],['Chấp nhận được nếu học được nhiều',[1,2,1,1]],['Được, miễn là có cơ hội lớn',[0,1,2,0]]]],['muctieu','Hai năm nữa, bạn muốn nhất điều gì?',[['Lãi đều, ít phải có mặt',[2,0,0,2]],['Một thương hiệu được nhớ tới',[0,3,1,0]],['Nhiều điểm bán nhất có thể',[0,1,3,0]]]]];
+const quiz=document.getElementById('quiz');
+quiz.innerHTML=Q.map(([k,t,opts])=>`<fieldset><legend>${t}</legend><div class="opts">${opts.map(([l],i)=>`<label><input type="radio" name="${k}" value="${i}">${l}</label>`).join('')}</div></fieldset>`).join('');
+const out=document.getElementById('quizOut');
+let st={};try{st=JSON.parse(localStorage.getItem('chu-quan-strategy')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('chu-quan-strategy',JSON.stringify(st))}catch(e){}};
+const scoreQuiz=()=>{
+const ans=st.quiz||{};const done=Q.filter(([k])=>ans[k]!=null);
+if(!done.length){out.innerHTML='<p style="margin:0">Trả lời bốn câu trên, mình sẽ xếp bốn chiến lược theo mức hợp với bạn.</p>';return}
+const tot=[0,0,0,0];let max=0;
+for(const [k,,opts] of Q){max+=Math.max(...opts.map(o=>Math.max(...o[1])));if(ans[k]!=null)opts[ans[k]][1].forEach((v,i)=>tot[i]+=v)}
+const rank=S.map((s,i)=>({s,v:tot[i]})).sort((a,b)=>b.v-a.v);
+const top=rank[0].s;const pair=top.id==='D'?rank.find(r=>r.s.id!=='D').s:null;
+out.innerHTML=`<p style="margin:0 0 10px"><b>${done.length<Q.length?`Đã trả lời ${done.length}/4 câu. `:''}Hợp nhất với câu trả lời của bạn: ${top.id} · ${top.name}.</b>${pair?` D không tự tạo tăng trưởng, nên ghép với ${pair.id} · ${pair.name}.`:''}</p><div class="rows">${rank.map(({s,v})=>`<div class="row"><span>${s.id} · ${s.name}</span><i class="${s.id===top.id?'hi':''}" style="width:${Math.max(3,v/max*100)}%"></i><em>${v} điểm</em></div>`).join('')}</div><p class="note" style="margin:10px 0">Điểm chỉ là gợi ý từ bốn câu trả lời; lãi lỗ ba tháng của GĐ 0 mới là căn cứ.</p><button type="button" data-pick="${top.id}">Xem kế hoạch của ${top.id}</button>`;
+};
+quiz.addEventListener('change',e=>{st.quiz=st.quiz||{};st.quiz[e.target.name]=+e.target.value;save();scoreQuiz()});
+for(const [k] of Q){const v=(st.quiz||{})[k];if(v!=null){const r=quiz.querySelector(`input[name="${k}"][value="${v}"]`);if(r)r.checked=true}}
+const grid=document.getElementById('strats');const plan=document.getElementById('plan12');
+const qcard=([w,t,items,k],cls='')=>`<div class="q ${cls}"><span class="when">${w}</span><h3 style="margin:0">${t}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul><div class="kpi"><b>Đích:</b> ${k}</div></div>`;
+const draw=()=>{
+grid.innerHTML=S.map(s=>`<article class="strat${st.pick===s.id?' on':''}"><span class="key">Chiến lược ${s.id}</span><h3 style="margin:0">${s.name}</h3><p class="tag">${s.tag}</p><p>${s.idea}</p><span class="lab">Vì sao hợp số liệu</span><ul>${s.why.map(x=>`<li>${x}</li>`).join('')}</ul><span class="lab">Vốn</span><p>${s.money}</p><span class="lab">Rủi ro</span><p>${s.risk}</p><button type="button" data-pick="${s.id}" aria-pressed="${st.pick===s.id}">${st.pick===s.id?'Đang chọn':'Chọn chiến lược này'}</button></article>`).join('');
+const s=S.find(x=>x.id===st.pick);
+if(!s){plan.innerHTML='<div class="empty">Chọn một chiến lược ở trên, kế hoạch 12 tháng của nó sẽ hiện ở đây. Lựa chọn được lưu trong trình duyệt của bạn.</div>';return}
+plan.innerHTML=`<h3>Kế hoạch 12 tháng · ${s.id} · ${s.name}</h3><div class="qs">${qcard(shared,'shared')}${s.plan.map(q=>qcard(q)).join('')}</div><div class="duo"><div><b>Cửa phải qua cuối kỳ</b>${s.gate}</div><div><b>Khi nào dừng</b>${s.stop}</div><div><b>Điểm yếu cần canh</b>${s.weak}</div></div>`;
+};
+document.getElementById('chien-luoc').addEventListener('click',e=>{const b=e.target.closest('[data-pick]');if(!b)return;st.pick=b.dataset.pick;save();draw();plan.scrollIntoView({behavior:'smooth',block:'start'})});
+scoreQuiz();draw();
 }
 </script>
 </body>
